@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Layar 1 "Beranda", Varian A (DESAIN.md section 4).
+    Screen 1 "Home", Variant A (DESAIN.md section 4).
     Wave canvas, brand header, search, filter chips, installed-app list and
     the shared bottom navigation.
 -->
@@ -155,7 +155,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                tools:text="Aplikasi Terpasang (124)" />
+                tools:text="Installed apps (124)" />
 
             <ImageView
                 android:id="@+id/pickerButton"

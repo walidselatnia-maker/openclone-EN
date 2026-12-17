@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Installed app row (DESAIN.md section 4, Layar 1): 48dp squircle icon,
+<!-- Installed app row (DESAIN.md section 4, Screen 1): 48dp squircle icon,
      name + package, and a white Clone pill. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"

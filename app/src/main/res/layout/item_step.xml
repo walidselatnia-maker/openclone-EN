@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One checklist row on Proses Cloning (DESAIN.md section 4, Layar 3). -->
+<!-- One checklist row on Cloning progress (DESAIN.md section 4, Screen 3). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -36,5 +36,5 @@
         android:layout_marginStart="14dp"
         android:layout_weight="1"
         android:textColor="@color/text_muted"
-        tools:text="Menyalin file aplikasi" />
+        tools:text="Copying app files" />
 </LinearLayout>

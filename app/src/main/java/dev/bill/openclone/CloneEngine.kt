@@ -66,9 +66,9 @@ class CloneEngine(private val context: Context) {
         onProgress: suspend (String) -> Unit,
     ): CloneResult {
         require(isValidPackageName(config.newPackage)) {
-            "Package name tidak valid: ${config.newPackage}"
+            "Invalid package name: ${config.newPackage}"
         }
-        require(config.newLabel.isNotBlank()) { "Nama clone tidak boleh kosong" }
+        require(config.newLabel.isNotBlank()) { "The clone name cannot be empty" }
 
         val workDir = File(context.cacheDir, "clone-${System.currentTimeMillis()}").apply { mkdirs() }
         val outDir = File(context.filesDir, "clones").apply { mkdirs() }
@@ -77,16 +77,16 @@ class CloneEngine(private val context: Context) {
         val tempSignedFile = File(outDir, "${config.newPackage}.apk.tmp")
         var loadedBundle: LoadedBundle? = null
         try {
-            onProgress("Membaca dan menggabungkan APK...")
+            onProgress("Reading and merging APK files...")
             ensureActive()
             val pair = loadModuleFast(app, workDir)
             loadedBundle = pair
             val loaded = pair.module
             val oldPackage = loaded.packageName
-                ?: throw IllegalStateException("Tidak bisa membaca package name dari APK")
+                ?: throw IllegalStateException("Could not read the package name from the APK")
             val compatNotes = collectCompatNotes(loaded, app, config)
 
-            onProgress("Mengganti package name...")
+            onProgress("Changing the package name...")
             ensureActive()
             val summary = rewritePackageAndManifest(
                 module = loaded,
@@ -97,12 +97,12 @@ class CloneEngine(private val context: Context) {
                 hasSplits = pair.hasSplits,
             )
 
-            onProgress("Mengganti nama aplikasi...")
+            onProgress("Changing the app name...")
             ensureActive()
             applyCloneLabel(loaded, config.newLabel)
 
             if (config.iconBytes != null) {
-                onProgress("Mengganti ikon...")
+                onProgress("Changing the icon...")
                 ensureActive()
                 val normalizedIcon = normalizePngBytes(config.iconBytes)
                 replaceIcon(loaded, normalizedIcon)
@@ -126,7 +126,7 @@ class CloneEngine(private val context: Context) {
                 if (!rules.isEmpty) {
                     val report = DexPatcher.patchModule(loaded, rules) { current, total ->
                         ensureActive()
-                        onProgress("Menyesuaikan referensi DEX ($current/$total)...")
+                        onProgress("Updating DEX references ($current/$total)...")
                     }
                     // A rejected literal means the manifest now points at a renamed
                     // identifier while the DEX still carries the original one. The
@@ -143,12 +143,12 @@ class CloneEngine(private val context: Context) {
 
             val manifestMinSdk = runCatching { loaded.androidManifest?.minSdkVersion }.getOrNull()
 
-            onProgress("Menulis APK baru...")
+            onProgress("Writing the new APK...")
             ensureActive()
             writeUnsignedApk(loaded, unsignedFile)
             ensureActive()
 
-            onProgress("Menandatangani APK...")
+            onProgress("Signing the APK...")
             ensureActive()
             tempSignedFile.delete()
             signApk(unsignedFile, tempSignedFile, manifestMinSdk)
@@ -186,7 +186,7 @@ class CloneEngine(private val context: Context) {
      */
     private fun loadModuleFast(app: InstalledApp, workDir: File): LoadedBundle {
         val base = File(app.sourceDir)
-        require(base.exists()) { "File APK asli tidak ditemukan: ${app.sourceDir}" }
+        require(base.exists()) { "Original APK not found: ${app.sourceDir}" }
         val splits = app.splitSourceDirs.map { File(it) }.filter { it.exists() }
         return try {
             loadFromFiles(listOf(base) + splits)
@@ -262,7 +262,7 @@ class CloneEngine(private val context: Context) {
 
     private fun publishSignedApk(tempFile: File, finalFile: File) {
         if (!tempFile.exists() || tempFile.length() == 0L) {
-            throw IllegalStateException("Signing gagal, file hasil kosong")
+            throw IllegalStateException("Signing failed: the output file is empty")
         }
         if (tempFile.renameTo(finalFile)) return
         tempFile.copyTo(finalFile, overwrite = true)
@@ -290,7 +290,7 @@ class CloneEngine(private val context: Context) {
             .build()
             .sign()
         if (!outputFile.exists() || outputFile.length() == 0L) {
-            throw IllegalStateException("Signing gagal, file hasil kosong")
+            throw IllegalStateException("Signing failed: the output file is empty")
         }
     }
 
@@ -507,7 +507,7 @@ class CloneEngine(private val context: Context) {
          * 4. `ApkModule.mergeDexFiles()` drops `STORED` flags on split DEX files.
          */
         internal fun loadFromFiles(files: List<File>): LoadedBundle {
-            require(files.isNotEmpty()) { "Tidak ada file APK untuk diproses" }
+            require(files.isNotEmpty()) { "No APK files to process" }
             if (files.size == 1) {
                 val single = ApkModule.loadApkFile(files.first())
                 single.setLoadDefaultFramework(false)

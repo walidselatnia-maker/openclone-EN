@@ -344,7 +344,7 @@ class CloneEngineIntegrationTest {
                 CloneEngine.applyCloneLabel(loaded, "Fixture (Clone 1)")
 
                 val rewrittenVendor = summary.renamedAuthorities[vendorAuthority]
-                    ?: error("Authority vendor tidak ikut di-rename di manifest")
+                    ?: error("The vendor authority was not renamed in the manifest")
                 assertEquals(
                     "Rename vendor harus sama panjang supaya bisa ditulis ke DEX",
                     vendorAuthority.length,
@@ -357,7 +357,7 @@ class CloneEngineIntegrationTest {
                     renamedAccountTypes = summary.renamedAccountTypes,
                 )
                 val report = DexPatcher.patchModule(loaded, rules) { _, _ -> }
-                assertEquals("Tidak ada literal yang ditolak", 0, report.rejected)
+                assertEquals("None literal yang ditolak", 0, report.rejected)
                 assertTrue(
                     "Setiap shard DEX harus ikut dipatch (patched=${report.patched})",
                     report.patched >= dexCount,
@@ -386,7 +386,7 @@ class CloneEngineIntegrationTest {
                             strings.any { it.contains(vendorAuthority) },
                         )
                         assertTrue(
-                            "$name tidak memuat authority baru",
+                            "$name does not contain the new authority",
                             strings.contains(rewrittenVendor),
                         )
                     }
@@ -828,8 +828,8 @@ class CloneEngineIntegrationTest {
             .map(::File)
             .firstOrNull { it.isDirectory }
             ?: error(
-                "Android SDK tidak ditemukan. Set ANDROID_HOME atau ANDROID_SDK_ROOT " +
-                    "(atau sdk.dir di local.properties) sebelum menjalankan test integrasi.",
+                "Android SDK not found. Set ANDROID_HOME or ANDROID_SDK_ROOT " +
+                    "(or sdk.dir in local.properties) before running the integration tests.",
             )
     }
 
@@ -846,8 +846,8 @@ class CloneEngineIntegrationTest {
         }
         return candidates.firstOrNull { it.isFile }
             ?: error(
-                "$name tidak ditemukan di ${buildToolsDir.absolutePath}. " +
-                    "Pasang build-tools lewat sdkmanager.",
+                "$name was not found in ${buildToolsDir.absolutePath}. " +
+                    "Install the Android build tools using sdkmanager.",
             )
     }
 
@@ -858,7 +858,7 @@ class CloneEngineIntegrationTest {
         val preferred = installed.firstOrNull { it.name == "android-34" } ?: ordered.firstOrNull()
         val jar = preferred?.let { File(it, "android.jar") }
         return jar?.takeIf { it.isFile }
-            ?: error("android.jar tidak ditemukan di ${platformsDir.absolutePath}.")
+            ?: error("android.jar was not found in ${platformsDir.absolutePath}.")
     }
 
     /** `android-34` -> `34`, `36.0.0` -> `36.0.0` padded so string order matches version order. */

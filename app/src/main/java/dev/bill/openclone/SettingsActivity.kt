@@ -20,9 +20,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Layar 7 "Pengaturan" (DESAIN.md section 4): grouped preference rows for
+ * Screen 7 "Settings" (DESAIN.md section 4): grouped preference rows for
  * general and cloning options, the signing-key backup group, and the only
- * route to Layar 8 "Tentang".
+ * route to Screen 8 "About".
  *
  * Two rows are informational rather than free choices: OpenClone ships a
  * dark-only theme, and a clone is useless unless it is signed, so both

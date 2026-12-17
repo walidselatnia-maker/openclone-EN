@@ -11,8 +11,8 @@ import androidx.core.content.ContextCompat
 import kotlin.math.min
 
 /**
- * Circular progress indicator for Proses Cloning (DESAIN.md section 4,
- * Layar 3): a 10dp stroke arc with rounded caps drawn over a #2A2A2F track,
+ * Circular progress indicator for Cloning progress (DESAIN.md section 4,
+ * Screen 3): a 10dp stroke arc with rounded caps drawn over a #2A2A2F track,
  * with the percentage rendered bold in the centre.
  */
 class RingProgressView @JvmOverloads constructor(

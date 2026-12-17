@@ -1,7 +1,7 @@
 package dev.bill.openclone
 
 /**
- * One app installed on the device, as shown in the "Pilih Aplikasi" list.
+ * One app installed on the device, as shown in the "Choose an app" list.
  *
  * Icons are deliberately not part of this model: loading a drawable for every
  * installed package during the scan is what made the list feel slow on phones

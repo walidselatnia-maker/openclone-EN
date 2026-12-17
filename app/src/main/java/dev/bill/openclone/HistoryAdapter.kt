@@ -18,7 +18,7 @@ data class HistoryEntry(
 )
 
 /**
- * Rows for "Riwayat Clone" (DESAIN.md section 4, Layar 5).
+ * Rows for "Clone history" (DESAIN.md section 4, Screen 5).
  *
  * Tapping a row starts installation directly; the overflow menu offers
  * install, share, and delete.
@@ -32,7 +32,7 @@ class HistoryAdapter(
 
     class ViewHolder(val binding: ItemHistoryBinding) : RecyclerView.ViewHolder(binding.root)
 
-    private val dateFormat = SimpleDateFormat("d MMM yyyy HH:mm", Locale("id"))
+    private val dateFormat = SimpleDateFormat("d MMM yyyy HH:mm", Locale.US)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val binding = ItemHistoryBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -107,9 +107,9 @@ class HistoryAdapter(
     private fun formatSize(bytes: Long): String {
         val mb = bytes / (1024.0 * 1024.0)
         return if (mb >= 1.0) {
-            String.format(Locale("id"), "%.1f MB", mb)
+            String.format(Locale.US, "%.1f MB", mb)
         } else {
-            String.format(Locale("id"), "%.0f KB", bytes / 1024.0)
+            String.format(Locale.US, "%.0f KB", bytes / 1024.0)
         }
     }
 

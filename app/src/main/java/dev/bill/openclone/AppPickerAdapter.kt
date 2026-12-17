@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import dev.bill.openclone.databinding.ItemPickerTileBinding
 
 /**
- * The 4-column app grid on "Pilih Aplikasi" (DESAIN.md section 4, Layar 6).
+ * The 4-column app grid on "Choose an app" (DESAIN.md section 4, Screen 6).
  *
  * Same lazy-icon rule as [AppListAdapter]: icons are loaded per visible tile
  * through [AppIcons] rather than decoded for every installed package up front.

@@ -29,7 +29,7 @@ import java.io.File
 import java.util.Locale
 
 /**
- * Layar 3 "Proses Cloning" and Layar 4 "Selesai": executes single or multi-clone
+ * Screen 3 "Cloning progress" and Screen 4 "Done": executes single or multi-clone
  * jobs sequentially with distinct recolored icons per clone and presents either
  * a single APK summary or a multi-clone batch installation list.
  */
@@ -146,7 +146,7 @@ class CloneProgressActivity : AppCompatActivity() {
         }
     }
 
-    // ---------------------------------------------------------------- Layar 3
+    // ---------------------------------------------------------------- Screen 3
 
     private fun buildStepRows() {
         val labels = listOf(
@@ -344,7 +344,7 @@ class CloneProgressActivity : AppCompatActivity() {
         finish()
     }
 
-    // ---------------------------------------------------------------- Layar 4
+    // ---------------------------------------------------------------- Screen 4
 
     private fun showResults(clonedList: List<CloneResult>, warning: String? = null) {
         if (results.isNotEmpty() || clonedList.isEmpty()) return
@@ -669,9 +669,9 @@ class CloneProgressActivity : AppCompatActivity() {
     private fun formatSize(bytes: Long): String {
         val mb = bytes / (1024.0 * 1024.0)
         return if (mb >= 1.0) {
-            String.format(Locale("id"), "%.1f MB", mb)
+            String.format(Locale.US, "%.1f MB", mb)
         } else {
-            String.format(Locale("id"), "%.0f KB", bytes / 1024.0)
+            String.format(Locale.US, "%.0f KB", bytes / 1024.0)
         }
     }
 
@@ -709,14 +709,14 @@ class CloneProgressActivity : AppCompatActivity() {
         private const val STATE_BATCH_WARNING = "state_batch_warning"
 
         private val PROGRESS_STEPS = listOf(
-            ProgressUpdate("Menyalin APK asli", 1, 12),
-            ProgressUpdate("Membaca dan menggabungkan APK", 1, 26),
-            ProgressUpdate("Mengganti package name", 2, 42),
-            ProgressUpdate("Mengganti nama aplikasi", 2, 54),
-            ProgressUpdate("Mengganti ikon", 2, 62),
-            ProgressUpdate("Menyesuaikan referensi DEX", 2, 70),
-            ProgressUpdate("Menulis APK baru", 3, 80),
-            ProgressUpdate("Menandatangani APK", 3, 92),
+            ProgressUpdate("Copying the original APK", 1, 12),
+            ProgressUpdate("Reading and merging APK files", 1, 26),
+            ProgressUpdate("Changing the package name", 2, 42),
+            ProgressUpdate("Changing the app name", 2, 54),
+            ProgressUpdate("Changing the icon", 2, 62),
+            ProgressUpdate("Updating DEX references", 2, 70),
+            ProgressUpdate("Writing the new APK", 3, 80),
+            ProgressUpdate("Signing the APK", 3, 92),
         )
     }
 }

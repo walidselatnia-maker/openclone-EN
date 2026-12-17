@@ -13,10 +13,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Layar 6 "Pilih Aplikasi" (DESAIN.md section 4): the full installed-app grid,
- * four columns wide, opened from the Beranda header.
+ * Screen 6 "Choose an app" (DESAIN.md section 4): the full installed-app grid,
+ * four columns wide, opened from the Home header.
  *
- * The grid searches over the same cached [AppRepository] scan Beranda uses, so
+ * The grid searches over the same cached [AppRepository] scan Home uses, so
  * opening it costs no extra package-manager traffic.
  */
 class AppPickerActivity : AppCompatActivity() {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Layar 7 "Pengaturan" (DESAIN.md section 4).
+    Screen 7 "Settings" (DESAIN.md section 4).
     Grouped preference rows: general options, then cloning options.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -453,7 +453,7 @@
                     app:tint="@color/text_muted" />
             </LinearLayout>
 
-            <!-- Info group: the only route to Layar 8 "Tentang". -->
+            <!-- Info group: the only route to Screen 8 "About". -->
             <TextView
                 style="@style/Text.OpenClone.Detail"
                 android:layout_width="wrap_content"

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Layar 6 "Pilih Aplikasi" (DESAIN.md section 4).
+    Screen 6 "Choose an app" (DESAIN.md section 4).
     Back + title, search and the 4-column grid of installed apps.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
