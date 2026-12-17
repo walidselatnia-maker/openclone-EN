@@ -18,8 +18,8 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * Layar 5 "Riwayat Clone" (DESAIN.md section 4): every finished clone, with
- * search, Semua/Berhasil/Gagal filters and the shared bottom navigation.
+ * Screen 5 "Clone history" (DESAIN.md section 4): every finished clone, with
+ * search, All/Successful/Failed filters and the shared bottom navigation.
  */
 class HistoryActivity : AppCompatActivity() {
 

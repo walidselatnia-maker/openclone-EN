@@ -7,8 +7,8 @@ import androidx.recyclerview.widget.RecyclerView
 import dev.bill.openclone.databinding.ItemAppCardBinding
 
 /**
- * Rows for the "Aplikasi Terpasang" list on Beranda (DESAIN.md section 4,
- * Layar 1). Each card is the app icon, its name, the package name and the
+ * Rows for the "Installed apps" list on Home (DESAIN.md section 4,
+ * Screen 1). Each card is the app icon, its name, the package name and the
  * white "Clone" pill; both the card and the pill open the config screen.
  */
 class AppListAdapter(

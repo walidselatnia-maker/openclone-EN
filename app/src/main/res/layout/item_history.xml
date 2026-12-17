@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Clone history row (DESAIN.md section 4, Layar 5). -->
+<!-- Clone history row (DESAIN.md section 4, Screen 5). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -49,7 +49,7 @@
             android:layout_marginTop="3dp"
             android:ellipsize="end"
             android:maxLines="1"
-            tools:text="12,6 MB • 24 Nov 2026 15:28" />
+            tools:text="12.6 MB • 24 Nov 2026 15:28" />
     </LinearLayout>
 
     <FrameLayout

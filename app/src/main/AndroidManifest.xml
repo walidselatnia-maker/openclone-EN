@@ -44,7 +44,7 @@
             android:exported="false"
             android:parentActivityName=".MainActivity" />
 
-        <!-- Layar 3 + Layar 4. configChanges keeps a running clone alive
+        <!-- Screen 3 + Screen 4. configChanges keeps a running clone alive
              across rotation instead of restarting the job. -->
         <activity
             android:name=".CloneProgressActivity"

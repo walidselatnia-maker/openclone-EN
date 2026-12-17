@@ -10,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import dev.bill.openclone.databinding.ActivityAboutBinding
 
 /**
- * Layar 8 "Tentang" (DESAIN.md section 4): brand mark, version pill, and the
+ * Screen 8 "About" (DESAIN.md section 4): brand mark, version pill, and the
  * GitHub / license / credits links.
  */
 class AboutActivity : AppCompatActivity() {

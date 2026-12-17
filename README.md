@@ -32,6 +32,8 @@
 
 ## Screenshots
 
+These are archived screenshots from the original Indonesian build. The current app interface is in English.
+
 | App list | Clone configuration |
 |:---:|:---:|
 | <img src="docs/images/01-daftar-aplikasi.png" width="260" alt="OpenClone app list"> | <img src="docs/images/02-konfigurasi-clone.png" width="260" alt="OpenClone clone configuration"> |
@@ -193,7 +195,7 @@ OpenClone creates one PKCS#12 keystore on first use and reuses that key for ever
 
 **If the key is lost, existing clones cannot be updated in place.** They must be uninstalled and reinstalled, which deletes their app data.
 
-Use **Settings → Kunci Penandatangan → Ekspor kunci** to save a password-protected backup before clearing app data, uninstalling OpenClone, or moving to another phone. On the new device, use **Impor kunci** to restore it. The exported file is protected only by the password you choose, so store it somewhere safe.
+Use **Settings → Signing key → Export key** to save a password-protected backup before clearing app data, uninstalling OpenClone, or moving to another phone. On the new device, use **Import key** to restore it. The exported file is protected only by the password you choose, so store it somewhere safe.
 
 ## Tech stack
 
@@ -297,7 +299,7 @@ openclone/
 │   └── res/
 │       ├── layout/                  # One layout per screen, plus dialogs and items
 │       ├── drawable/                # Icons, backgrounds, progress rings
-│       ├── values/                  # Strings (Indonesian UI), colours, themes
+│       ├── values/                  # Strings (English UI), colours, themes
 │       ├── xml/                     # FileProvider paths
 │       └── mipmap-*/                # Launcher icons
 ├── app/src/test/java/dev/bill/openclone/

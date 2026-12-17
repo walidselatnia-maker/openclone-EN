@@ -15,8 +15,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Layar 1 "Beranda" (DESAIN.md section 4): searchable list of installed apps
- * with Semua/Sistem/Pengguna filters, a shortcut to the app picker grid, and
+ * Screen 1 "Home" (DESAIN.md section 4): searchable list of installed apps
+ * with All/System/User-installed filters, a shortcut to the app picker grid, and
  * the shared bottom navigation.
  *
  * Tapping a row or its Clone pill opens [CloneConfigActivity] with the app's
@@ -142,7 +142,7 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
-    /** Semua / Sistem / Pengguna, applied on top of the text query. */
+    /** All / System / User-installed, applied on top of the text query. */
     private enum class AppFilter {
         ALL,
         SYSTEM,

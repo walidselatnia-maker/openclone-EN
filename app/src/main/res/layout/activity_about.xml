@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Layar 8 "Tentang" (DESAIN.md section 4).
+    Screen 8 "About" (DESAIN.md section 4).
     Wave canvas, mono brand mark, version pill and the three link cards.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

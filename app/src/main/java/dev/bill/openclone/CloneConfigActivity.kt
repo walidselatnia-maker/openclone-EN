@@ -22,7 +22,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * Layar 2 "Buat Salinan": supports single or multi-clone batching (`1..20`),
+ * Screen 2 "Create a copy": supports single or multi-clone batching (`1..20`),
  * automatic distinct icon recoloring per clone, color presets, optional clone
  * number badges, and custom gallery icons.
  */

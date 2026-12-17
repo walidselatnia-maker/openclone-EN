@@ -13,7 +13,7 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 
 /**
- * The three-tab bottom bar shared by Beranda, Riwayat, and Pengaturan
+ * The three-tab bottom bar shared by Home, History, and Settings
  * (DESAIN.md section 4).
  *
  * Tabs are separate activities rather than fragments, so switching is a

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Layar 5 "Riwayat Clone" (DESAIN.md section 4, Varian C).
-    Title-only header, search, Berhasil/Gagal filters and the clone history
+    Screen 5 "Clone history" (DESAIN.md section 4, Variant C).
+    Title-only header, search, Successful/Failed filters and the clone history
     list above the shared bottom navigation.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

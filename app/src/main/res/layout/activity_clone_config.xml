@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Layar 2 "Buat Salinan" (DESAIN.md section 4, Varian B).
+    Screen 2 "Create a copy" (DESAIN.md section 4, Variant B).
     Back + title, source app identity, "Konfigurasi Clone" card, the advanced
     options accordion and the white primary CTA pinned to the bottom.
 -->
@@ -180,7 +180,7 @@
                     android:layout_marginTop="6dp"
                     android:textColor="@color/accent_white"
                     android:visibility="gone"
-                    tools:text="Otomatis membuat 3 salinan: Facebook (Clone 1) s/d Facebook (Clone 3)"
+                    tools:text="Create 3 copies automatically: Facebook (Clone 1) through Facebook (Clone 3)"
                     tools:visibility="visible" />
 
                 <TextView
@@ -387,7 +387,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:textColor="@color/accent_white"
-                            tools:text="Tidak ada" />
+                            tools:text="None" />
                     </LinearLayout>
 
                     <!-- Advertising ID: the clone can drop the AD_ID permission
